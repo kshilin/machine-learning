@@ -7,12 +7,17 @@ with open('saved_dictionary.pkl', 'rb') as f:
 
 loaded_dict
 
-import pickle
-        
-with open('saved_dictionary.pkl', 'rb') as f:
-    loaded_dict = pickle.load(f)
+s = pd.Series(loaded_dict)
+target_positions = mask  # Порядковые номера строк (начиная с 0)
+ 
+# Превращаем Series в DataFrame и применяем стиль
+styled = s.to_frame().style.apply(
+    lambda col: [
+        'background-color: red' if i in target_positions else ''
+        for i in range(len(col))
+    ]
+)
+ 
+styled
 
-col = X_train.columns[mask_columns]
-col_name_origin = [loaded_dict.get(k) for k in list(col)]
-col_name_origin
 ```
